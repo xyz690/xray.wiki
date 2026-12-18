@@ -93,10 +93,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/xyz690/xray/main/install.sh)
 
 1. **单节点独立文件 + 原子校验回滚**：
    所有配置都用 `jq` 生成标准 JSON（杜绝 `sed` / `awk` 拼文本把语法搞坏）。每次新增、修改节点或切换路由前，先写进临时文件跑一遍 `xray run -test -config ... -confdir ...` 预校验，**校验不通过就直接丢弃变更、保留原配置**，绝不会把正在跑的生产节点改挂。
+
 2. **原生单进程、按需组件、超低内存**：
    没有 Web 后台、没有数据库、没有多余的守护进程，Hysteria2 直接走 Xray-core 原生入站，Caddy 也只在添加 `VLESS-XHTTP-TLS` 时才按需下载。常规单机内存占用极低，256MB～512MB 的小内存 VPS 长期跑着也很稳。
+
 3. **跨防火墙零暴力干预**：
    自动识别 `firewalld` / `ufw` / `nftables` / `iptables`，只按需精准放行和回收端口；Hysteria2 的端口跳跃用独立的 `inet xray_porthop` 表或 `XRAY_PORTHOP` 链实现，不碰用户原有的规则。
+
 4. **面向 Xray-core v26+ 与多发行版现代 Linux 设计**：
    内置兼容新旧 `xray x25519` 输出格式、v26+ `freedom` 出站的 `firewall` / `finalRules` 私有 IP 规则以及 RHEL 9 `curl-minimal` 等环境差异，支持 Debian / Ubuntu / Rocky / AlmaLinux / CentOS Stream / Fedora 的 `x86_64` 与 `arm64` 架构。
 

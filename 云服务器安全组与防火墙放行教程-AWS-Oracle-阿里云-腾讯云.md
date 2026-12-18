@@ -28,6 +28,7 @@ xr firewall sync
 
 > [!TIP]
 > **哪些 VPS 不用折腾云安全组？**
+>
 > 搬瓦工（BandwagonHost）、DMIT、Vultr（未手动开启 Firewall 时）、RackNerd、CloudCone 等常规独立 VPS 默认公网全端口放行，**直接跳过下面的云控制台操作就行**。
 
 ---

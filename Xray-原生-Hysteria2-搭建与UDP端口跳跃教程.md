@@ -15,6 +15,7 @@ Hysteria2 基于 **QUIC（UDP）** 协议，搭配更激进的拥塞控制机制
 
 > [!NOTE]
 > **`xr` 的原生单进程优势**
+>
 > 传统脚本部署 Hysteria2 往往要额外下载一个 `hysteria` 二进制文件，再单独配一套 `systemd` 服务。`xr` 直接调用 **Xray-core 原生 `hysteria` v2 协议**，所有节点统一跑在同一个 `xray` 进程里，更省内存，也能统一纳入 `xr list`、`xr user`、`xr traffic` 和 `xr backup` 管理。
 
 ---
@@ -91,10 +92,14 @@ xr add hy2 --port 34567 --domain hy2.example.com --cert /path/to/fullchain.pem -
 ## 六、常见疑问 Q&A
 
 ### 1. Hysteria2 节点测延迟不通或完全连不上？
+
 按下面顺序一步步排查，1 分钟就能定位原因：
-1. **先检查云厂商安全组放行的是不是 `UDP`！**
+
+1. **先检查云厂商安全组放行的是不是 `UDP`！**<br>
    很多人习惯性只放行了 `TCP`，但 Hysteria2 走的是 **`UDP`**。如果开了端口跳跃，安全组必须同时放行 **监听端口/UDP** 以及 **跳跃端口段（如 `20000-50000/UDP`）**。
+
 2. **确认客户端测速方式**：部分客户端的普通 TCP Ping 测不出 UDP 节点，请改用「真连接延迟测试（URL Test）」来测。
+
 3. **本机排查**：运行 `xr doctor` 检查 `xray` 服务状态和 `xray-porthop` 规则是否生效；运行 `xr firewall status` 查看具体需要放行的完整端口清单。
 
 ### 2. 我所在地区的宽带把 UDP 全部限死/封禁了怎么办？

@@ -29,6 +29,7 @@
 
 > [!TIP]
 > **老手标配的“双保险”搭法**
+>
 > 一台 VPS 上同时开 `vless-reality`（TCP 443）+ `hysteria2`（随机 UDP 端口 + 端口跳跃）。平时挂 REALITY 稳如老狗，晚上看高码率视频卡顿了就秒切 Hysteria2 飙车。两者跑在同一个 `xray` 进程里，几乎不额外占内存。
 
 ### 2. `VLESS + Vision + REALITY` 和 `VLESS + XHTTP + REALITY` 怎么选？

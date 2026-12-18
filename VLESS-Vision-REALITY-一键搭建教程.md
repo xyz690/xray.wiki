@@ -15,6 +15,7 @@
 ## 二、开始前的 30 秒准备
 
 1. **一台海外 64 位 Linux VPS**（支持 Debian 11+、Ubuntu 20.04+、Rocky Linux / AlmaLinux 8+、Fedora 等带 `systemd` 的系统，支持 `x86_64` 和 `arm64`）。
+
    > [!TIP]
    > **还没准备 VPS？按需挑最划算**：
    > - **只想先搭一遍练手 / 临时验证脚本**：推荐按小时计费的 **Vultr**，用完随手删机只花几毛钱 → [Vultr 注册教程](https://www.itblogcn.com/article/registervultr.html)
@@ -45,10 +46,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/xyz690/xray/main/install.sh)
 
 1. **监听端口（默认 `443`）**：
    直接回车选 `443` 最像正常 HTTPS 流量；如果 443 已经被 Nginx / Apache / Caddy 之类占用了，脚本会自动提醒并推荐一个高位空闲端口。
+
 2. **REALITY 伪装目标域名（SNI）**：
    脚本会自动从 `www.amazon.com`、`www.samsung.com`、`www.oracle.com`、`www.cisco.com`、`www.amd.com`、`www.sony.com` 里，用 `xray tls ping` 实测挑出在这台 VPS 上延迟最低、且支持 TLS 1.3 的域名。**直接回车用它测出来的就行**。
+
    > [!NOTE]
    > 为什么默认不选以前大家常用的 `apple.com` 或 `microsoft.com`？因为 Xray-core v26+ 内核已经明确提示这类过度扎堆的域名容易被特征化，脚本特意避开了这些“网红域名”。
+
 3. **是否顺便开启 TCP BBR 拥塞控制加速**：
    直接回车选 `y`。BBR 是 Linux 内核自带的官方拥塞控制算法，对晚高峰跨国传输的提速效果很明显。
 
@@ -82,6 +86,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/xyz690/xray/main/install.sh)
 
 > [!TIP]
 > **二维码扫不出来别硬扫！**
+>
 > 不同 SSH 软件的字体行距不一样，终端里的二维码偶尔会被拉扁导致手机扫不出来。**直接复制上面那串 `vless://...` 链接**发给手机，或者按 `Ctrl+V` 粘贴到 v2rayN 里，100% 稳。
 
 以后关掉终端窗口了，想重新看节点信息，随时运行：
@@ -93,6 +98,7 @@ xr export        # 一次性导出机器上全部节点的链接
 ```
 
 下一步怎么把链接导入 Windows / macOS / Android / iOS 客户端，直接看这篇：
+
 👉 **[客户端导入教程：v2rayN / v2rayNG / Shadowrocket / Karing](客户端导入教程-v2rayN-v2rayNG-Shadowrocket-Karing)**
 
 ---
@@ -101,8 +107,10 @@ xr export        # 一次性导出机器上全部节点的链接
 
 - **换端口 / 换伪装域名（SNI） / 换 UUID**：
   运行 `xr edit`，跟着提示改就行。每次修改前都会跑 `xray run -test` 校验，改错自动回滚。
+
 - **把同一个 443 端口共享给家人或自己的多台设备**：
   运行 `xr user`，可以在同一个节点下新增多个独立用户（每人独立 UUID 和专属链接），互不影响，还能配合 `xr traffic on` 分别看每个人的流量。
+
 - **在同一台 VPS 上再加一个备用节点（比如 Hysteria2）**：
   直接运行 `xr add`，不会覆盖你现有的 REALITY 节点。
 

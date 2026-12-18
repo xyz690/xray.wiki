@@ -4,6 +4,7 @@
 
 > [!TIP]
 > **新手 30 秒极速上手**
+>
 > 只需要一台海外 64 位 Linux 服务器（Debian / Ubuntu / Rocky Linux / AlmaLinux 等），登录 `root` 后粘贴这一行，**一路回车**，1 分钟内就能拿到可直接扫码或导入的 **VLESS + Vision + REALITY** 节点：
 > ```bash
 > bash <(curl -fsSL https://raw.githubusercontent.com/xyz690/xray/main/install.sh)
@@ -27,41 +28,55 @@
 ## 按你的需求直接挑一篇看
 
 ### 🔰 我是第一次搭，想最快用上
-1. **[VLESS + Vision + REALITY 一键搭建教程（免域名）](VLESS-Vision-REALITY-一键搭建教程)**
+
+1. **[VLESS + Vision + REALITY 一键搭建教程（免域名）](VLESS-Vision-REALITY-一键搭建教程)**<br>
    从零开始，包含 `root` 切换、一路回车安装、无人值守 `--auto` 用法，以及装完后怎么看节点信息。
-2. **[客户端导入教程：v2rayN / v2rayNG / Shadowrocket / Karing](客户端导入教程-v2rayN-v2rayNG-Shadowrocket-Karing)**
+
+2. **[客户端导入教程：v2rayN / v2rayNG / Shadowrocket / Karing](客户端导入教程-v2rayN-v2rayNG-Shadowrocket-Karing)**<br>
    拿到链接或二维码之后，电脑（Windows / macOS）和手机（Android / iOS）怎么 3 步导入并连上网。
 
 ### 🤔 我想先搞清楚选哪种协议更好
-- **[Xray 协议选型指南：REALITY / XHTTP / Hysteria2 / SS2022 怎么选](Xray协议选型指南-REALITY-XHTTP-Hysteria2-SS2022对比)**
+
+- **[Xray 协议选型指南：REALITY / XHTTP / Hysteria2 / SS2022 怎么选](Xray协议选型指南-REALITY-XHTTP-Hysteria2-SS2022对比)**<br>
   抛开晦涩难懂的原理，直接按你的 VPS 线路情况、有没有域名、晚高峰卡不卡、需不需要中转，给出最简单的搭配方案。
 
 ### ⚡ 我想加装高速协议、套 CDN 或做中转落地
-- **[Xray 原生 Hysteria2 搭建与 UDP 端口跳跃教程](Xray-原生-Hysteria2-搭建与UDP端口跳跃教程)**
+
+- **[Xray 原生 Hysteria2 搭建与 UDP 端口跳跃教程](Xray-原生-Hysteria2-搭建与UDP端口跳跃教程)**<br>
   晚高峰丢包、TCP 拉不动速度？用 Xray 原生 Hysteria2 跑满 QUIC/UDP，并自动配置 `nftables/iptables` 端口跳跃，避免运营商 QoS 限速。
-- **[VLESS + XHTTP + TLS 搭建与过 Cloudflare CDN 教程](VLESS-XHTTP-TLS-搭建与过Cloudflare-CDN教程)**
+
+- **[VLESS + XHTTP + TLS 搭建与过 Cloudflare CDN 教程](VLESS-XHTTP-TLS-搭建与过Cloudflare-CDN教程)**<br>
   手里有域名、想隐藏服务器真实 IP，或者 IP 被封想靠 Cloudflare 套一层 CDN 救活？看这篇手把手配置。
-- **[中转与落地指南：Shadowsocks-2022 / SOCKS5 / Dokodemo 端口转发](中转与落地指南-Shadowsocks2022-SOCKS5与Dokodemo端口转发)**
+
+- **[中转与落地指南：Shadowsocks-2022 / SOCKS5 / Dokodemo 端口转发](中转与落地指南-Shadowsocks2022-SOCKS5与Dokodemo端口转发)**<br>
   玩专线落地、国内中转机流量转发，或者给本机工具开带认证的 SOCKS5/HTTP 代理？看这篇划清安全边界。
 
 ### 🩺 遇到问题了？照着排错 2 分钟定位
-- **[Xray 搭建完连不上怎么办？排查与端口被墙检测指南](Xray搭建完连不上怎么办-排查与端口被墙检测指南)**
+
+- **[Xray 搭建完连不上怎么办？排查与端口被墙检测指南](Xray搭建完连不上怎么办-排查与端口被墙检测指南)**<br>
   用 `xr doctor` + `xr ping` 四象限法，30 秒分清是「云安全组没放行」「端口被墙」还是「客户端漏了配置」。
-- **[云服务器安全组与防火墙放行教程（AWS / Oracle / 阿里云 / 腾讯云 / GCP）](云服务器安全组与防火墙放行教程-AWS-Oracle-阿里云-腾讯云)**
+
+- **[云服务器安全组与防火墙放行教程（AWS / Oracle / 阿里云 / 腾讯云 / GCP）](云服务器安全组与防火墙放行教程-AWS-Oracle-阿里云-腾讯云)**<br>
   一步步图文级指引，帮你在各大云厂商网页后台准确放行 TCP / UDP 端口。
-- **[REALITY 伪装目标域名（SNI）怎么选？避坑清单与实测方法](REALITY伪装目标域名SNI怎么选-避坑清单与实测方法)**
+
+- **[REALITY 伪装目标域名（SNI）怎么选？避坑清单与实测方法](REALITY伪装目标域名SNI怎么选-避坑清单与实测方法)**<br>
   为什么不选 `apple` / `microsoft`，以及怎么用 `xray tls ping` 实测挑出同机房低延迟的黄金域名。
 
 ### ⚙️ 进阶运维与多人共享
-- **[单节点多用户管理、共享 443 端口与实时流量监控](单节点多用户管理-共享443端口与实时流量监控)**
+
+- **[单节点多用户管理、共享 443 端口与实时流量监控](单节点多用户管理-共享443端口与实时流量监控)**<br>
   给家人或多设备分开建账号、随时单独取消权限、用 `xr export` 批量导出，以及像 `top` 一样实时看网速。
-- **[纯 IPv6 VPS、双栈服务器与中转域名部署指南](纯IPv6-VPS双栈服务器与中转域名部署指南)**
+
+- **[纯 IPv6 VPS、双栈服务器与中转域名部署指南](纯IPv6-VPS双栈服务器与中转域名部署指南)**<br>
   解决纯 IPv6 拉不动 GitHub、双栈强行走 IPv6，以及用 `xr host` 自动替换中转域名 / DDNS。
-- **[路由安全与性能优化：防内网 SSRF、屏蔽 BT 与开启 BBR](路由安全与性能优化-防内网SSRF-屏蔽BT与开启BBR)**
+
+- **[路由安全与性能优化：防内网 SSRF、屏蔽 BT 与开启 BBR](路由安全与性能优化-防内网SSRF-屏蔽BT与开启BBR)**<br>
   一键屏蔽 BT 防 DMCA 版权封机、防 SSRF 原理解析，以及开启内核原生的 TCP BBR 加速。
-- **[配置备份迁移、内核更新与彻底卸载指南](配置备份迁移-内核更新与彻底卸载指南)**
+
+- **[配置备份迁移、内核更新与彻底卸载指南](配置备份迁移-内核更新与彻底卸载指南)**<br>
   到期换机 3 步无痛迁移、按组件升级 `Xray-core` / Geo / Caddy，以及零残留卸载。
-- **[CLI 命令速查与架构设计（全量命令参数手册）](CLI命令速查与架构设计-xr全量命令参数手册)**
+
+- **[CLI 命令速查与架构设计（全量命令参数手册）](CLI命令速查与架构设计-xr全量命令参数手册)**<br>
   所有 `xr` 子命令、别名、`--auto` 参数与官方 `/usr/local/etc/xray/conf.d` 目录结构全览。
 
 ---

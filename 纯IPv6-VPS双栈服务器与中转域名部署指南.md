@@ -23,6 +23,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/xyz690/xray/main/install.sh)
 
 > [!IMPORTANT]
 > **纯 IPv6 节点客户端直连前提**
+>
 > 你的手机（现在国内 4G/5G 流量基本全支持 IPv6）或家里宽带（需要在光猫/路由器开启 IPv6）必须有公网 IPv6 地址，才能直连纯 IPv6 VPS。如果你本地只有 IPv4，可以给域名套上 Cloudflare CDN 搭建 [VLESS + XHTTP + TLS](VLESS-XHTTP-TLS-搭建与过Cloudflare-CDN教程)，用 IPv4 通过 Cloudflare 中转连进纯 IPv6 小鸡。
 
 ---
